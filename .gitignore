@@ -1,0 +1,17 @@
+# Raw Storm Events downloads (~340 MB; re-downloaded by notebooks/data_collection_and_processing.ipynb).
+# The small raw inputs (RONI, Gazetteer, cached ACS JSON) are committed so the notebook runs without a Census API key.
+data/raw/storm_events/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets
+.env
+
+# OS
+.DS_Store
+Thumbs.db

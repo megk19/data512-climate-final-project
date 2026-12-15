@@ -1,0 +1,26 @@
+# Investigating El Niño, Flooding, and Socioeconomic Inequality in California
+
+## Abstract
+
+El Niño is often associated with wet California winters, but it is less clear how strongly it relates to *reported* flooding, whether that relationship differs by region, and whether flooding falls more heavily on poorer communities. I combined NOAA's Relative Oceanic Niño Index (RONI), NOAA Storm Events flood reports, and U.S. Census American Community Survey (ACS) county estimates into a panel of 58 counties × 30 winters (December–February, 1997–2026). I used negative binomial regression and permutation tests that shuffle ENSO values across whole winters, because ENSO provides only 30 independent observations.
+
+El Niño winters averaged about 1.7 times as many statewide flash flood reports as other winters (43 vs. 25 per winter). With only 30 winters this difference could not be separated from chance (permutation p ≈ 0.18), and several of the most active flood winters (1997, 2017, 2023) were not El Niño winters. Nearly all of the absolute El Niño increase occurred in Southern California, but in proportional terms the two regions responded about the same (RONI × region interaction IRR ≈ 1.1, p ≈ 0.8). For winters 2011–2026, higher-poverty counties reported about as much flooding as other counties after adjusting for population, land area, and region (IRR ≈ 1.03 per 5 poverty points, 95% CI 0.80–1.34). Median reported damage per resident was higher in the highest-poverty third ($23 vs. $1), although this difference was not statistically clear (Mann-Whitney p ≈ 0.30). Measurement choice mattered: counting flash floods alone would have made the poorest counties appear to have *less* flooding (IRR ≈ 0.47), because their flooding is mostly filed as river and runoff `Flood` events. ENSO is useful context for flood preparedness but a weak predictor of any single winter. Disadvantaged counties are not spared from flooding.
+
+## Data: documentation and license
+
+| Source | Documentation | License / terms |
+|---|---|---|
+| [NOAA Climate Prediction Center: Relative Oceanic Niño Index (RONI)](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/) ([data file](https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt)) | [RONI description page](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/) | U.S. federal government work, public domain in the U.S. ([U.S. government works and copyright](https://www.usa.gov/government-copyright)) |
+| [NOAA NCEI Storm Events Database](https://www.ncei.noaa.gov/access/storm-events-database/) ([bulk CSV files](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/)) | [Bulk CSV format](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf), [export field definitions](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Export-Format.pdf), [database FAQ](https://www.ncei.noaa.gov/access/storm-events-database/faq.jsp), [database details](https://www.ncei.noaa.gov/access/storm-events-database/details.jsp), [NWS Storm Data directive (NWSI 10-1605)](https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf) | Public domain in the U.S.; [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) internationally per the [NCEI data licensing policy](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:NCEI-DataLicensing) |
+| [U.S. Census Bureau ACS 5-year estimates](https://www.census.gov/data/developers/data-sets/acs-5year.html) | [Census Data API user guide](https://www.census.gov/data/developers/guidance/api-user-guide.html), [ACS 5-year variable list](https://api.census.gov/data/2023/acs/acs5/variables.html), [ACS technical documentation](https://www.census.gov/programs-surveys/acs/technical-documentation.html), [API key signup](https://api.census.gov/data/key_signup.html) | Public domain ([Census open data policy](https://www.census.gov/about/policies/open-gov/open-data.html)); API use is subject to the [Census Data API Terms of Service](https://www.census.gov/data/developers/about/terms-of-service.html). This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau. |
+| [Census Gazetteer county file (2023)](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html) ([direct download](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_counties_national.zip)) | [Gazetteer record layouts](https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/gaz-record-layouts.html) | Public domain |
+
+The data dictionary for the processed analysis file (`data/processed/county_winter.csv`) is at the end of `notebooks/data_collection_and_processing.ipynb`.
+
+## License
+
+Code is released under the [MIT License](https://opensource.org/license/mit) (see `LICENSE`). The data are U.S. government works in the public domain; see the table above for each source's terms.
+
+## LLM Usage Disclosure:
+  
+ I used LLMs to help me figure out how to use the optimal Python libraries for both performing the analyses I wanted and drawing up plots and figures. I also used it to help me format the report in a way such that my ideas, methods and results were communicated as clearly as possible
